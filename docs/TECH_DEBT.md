@@ -32,4 +32,4 @@ Backlog de pendientes conocidos. Sirve para ir cerrando cosas que se dejaron par
 
 | Id | Descripción | Plataforma | PR |
 | --- | --- | --- | --- |
-| TD-005 | Descartada: no se usará CI en GitHub Actions para evitar costos (proyecto personal, decisión de Sebastian). Las verificaciones corren localmente con `pnpm check` (`typecheck`, `test` y `build`) antes de abrir o mergear un PR. | Repo | #PR |
+| TD-005 | Descartada: no se usará CI en GitHub Actions para evitar costos (proyecto personal, decisión de Sebastian). Las verificaciones corren localmente con `pnpm check` (`typecheck`, `test` y `build`) antes de abrir o mergear un PR. | Repo | #5 |
