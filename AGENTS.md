@@ -12,10 +12,11 @@
   - `superpowers@claude-plugins-official` ([obra/superpowers](https://github.com/obra/superpowers)): flujo de trabajo (brainstorming, planes, TDD, depuración sistemática, verificación). Su hook de inicio solo inyecta el texto de la skill `using-superpowers`.
   - `ponytail@ponytail` ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)): fuerza la solución más simple (YAGNI, stdlib primero). Hooks en Node al iniciar sesión, al lanzar subagentes y en cada prompt; guarda una fila por tarea en `~/.config/ponytail/` (local). Su opción `webhookUrl` envía esas filas afuera: déjala vacía.
   - `pstack@cursor-plugins` ([cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), versión oficial para Claude Code de poteto): principios y flujos rigurosos (`/pstack:poteto-mode`, `/pstack:architect`, `/pstack:tdd`...). Sin hooks; algunas skills ejecutan scripts (bun, `gh`) solo al invocarlas.
-  - Si chocan, manda esta guía: el cambio más pequeño que funcione (ponytail) y `pnpm typecheck && pnpm test && pnpm build` antes de terminar.
+  - Si chocan, manda esta guía: el cambio más pequeño que funcione (ponytail) y `pnpm check` antes de terminar.
 - `apps/web`: Next.js 16; lee `apps/web/AGENTS.md`. Datos y llaves sensibles solo en Server Actions / servidor.
 - `apps/mobile`: Expo; lee `apps/mobile/AGENTS.md`. Instala con `npx expo install` (o la versión de `expo/bundledNativeModules.json`).
 - Nunca registres identificadores completos: usa `maskIdentifier`.
-- Antes de terminar: `pnpm typecheck && pnpm test && pnpm build`.
+- Antes de terminar: `pnpm check` (`typecheck`, `test` y `build`).
+- Sin GitHub Actions ni otro CI en la nube (decisión de Sebastian, para no tener costos): todo, incluidos los builds de Android/iOS (APK), se corre localmente. No agregues archivos en `.github/workflows/`.
 - Deuda técnica: el backlog está en `docs/TECH_DEBT.md`. Al terminar un trabajo, agrega lo que quede pendiente y marca como `Hecha` (con el PR) lo que cierres.
 - Patrón de UI: los componentes grandes (formularios, listas de resultados, pantallas) viven en `packages/ui/src/features/` y son **solo presentación**: reciben estado y callbacks por props. Las páginas de Next (vía Server Actions) y las pantallas de Expo los envuelven y hacen las llamadas a la API. Ejemplo: `ScanForm` + `apps/web/src/app/_components/scan-form.tsx` + `apps/mobile/App.tsx`.
