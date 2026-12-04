@@ -8,6 +8,8 @@ Munin (el cuervo de Odín que recorría el mundo para traerle noticias) busca d�
 
 Base del proyecto: monorepo con la app web, la app móvil y los paquetes compartidos. Todavía no hay detectores reales; el escaneo devuelve 0 hallazgos.
 
+Los pendientes conocidos están en el backlog de deuda técnica: [docs/TECH_DEBT.md](docs/TECH_DEBT.md).
+
 ## Estructura
 
 ```
@@ -18,7 +20,7 @@ packages/
   core/      Tipos y lógica compartida: validación y normalización de correo,
              teléfono (+57) y cédula; modelo de fuentes, hallazgos y escaneos
   ui/        Librería de componentes compartida web + móvil (Tamagui)
-docs/        Decisiones de arquitectura y notas de investigación
+docs/        Decisiones de arquitectura, notas de investigación y deuda técnica
 ```
 
 ## Librería de componentes: Tamagui
