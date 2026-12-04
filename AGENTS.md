@@ -8,6 +8,11 @@
   - Las vistas no son `position: relative` por defecto en web: ponlo en el padre de cualquier hijo `absolute`.
   - Colores de marca en `src/theme.ts` (escalas `iris-1..12`, `brillo-*`, `alerta-*`). Movimiento en `src/motion.ts` (presets `press`, `quick`, `move`, `enter`); web usa CSS y móvil Reanimated (`animations.ts` / `animations.native.ts`).
 - Diseño: usa las skills de `.claude/skills` (ver su README). Antes de entregar UI, audita con `web-design-guidelines` y revisa el movimiento con `review-animations`.
+- Plugins de Claude Code (en `.claude/settings.json`, se ofrecen al confiar en la carpeta del repo):
+  - `superpowers@claude-plugins-official` ([obra/superpowers](https://github.com/obra/superpowers)): flujo de trabajo (brainstorming, planes, TDD, depuración sistemática, verificación). Su hook de inicio solo inyecta el texto de la skill `using-superpowers`.
+  - `ponytail@ponytail` ([DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail)): fuerza la solución más simple (YAGNI, stdlib primero). Hooks en Node al iniciar sesión, al lanzar subagentes y en cada prompt; guarda una fila por tarea en `~/.config/ponytail/` (local). Su opción `webhookUrl` envía esas filas afuera: déjala vacía.
+  - `pstack@cursor-plugins` ([cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), versión oficial para Claude Code de poteto): principios y flujos rigurosos (`/pstack:poteto-mode`, `/pstack:architect`, `/pstack:tdd`...). Sin hooks; algunas skills ejecutan scripts (bun, `gh`) solo al invocarlas.
+  - Si chocan, manda esta guía: el cambio más pequeño que funcione (ponytail) y `pnpm typecheck && pnpm test && pnpm build` antes de terminar.
 - `apps/web`: Next.js 16; lee `apps/web/AGENTS.md`. Datos y llaves sensibles solo en Server Actions / servidor.
 - `apps/mobile`: Expo; lee `apps/mobile/AGENTS.md`. Instala con `npx expo install` (o la versión de `expo/bundledNativeModules.json`).
 - Nunca registres identificadores completos: usa `maskIdentifier`.
