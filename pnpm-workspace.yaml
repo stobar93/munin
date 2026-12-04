@@ -4,3 +4,7 @@ packages:
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+# Expo Go (SDK 58) trae estas versiones nativas; el JS debe coincidir exactamente.
+overrides:
+  react-native-reanimated: 4.7.1
+  react-native-worklets: 0.13.0

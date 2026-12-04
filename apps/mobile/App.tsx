@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { StatusBar } from "expo-status-bar";
+import { useFonts } from "expo-font";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { maskIdentifier, parseIdentifier, type IdentifierKind, type ScanState } from "@munin/core";
-import { ScanForm, Screen, Subtitle, Title, UIProvider } from "@munin/ui";
+import { HomeView, palette, ScanForm, ScrollView, UIProvider } from "@munin/ui";
 
 export default function App() {
   const [state, setState] = useState<ScanState>({ status: "idle" });
+  // Misma fuente de titulares que la web (packages/ui/assets/fonts).
+  const [fontsLoaded] = useFonts({
+    BricolageGrotesque_700Bold: require("@munin/ui/assets/fonts/BricolageGrotesque_700Bold.ttf"),
+    BricolageGrotesque_800ExtraBold: require("@munin/ui/assets/fonts/BricolageGrotesque_800ExtraBold.ttf"),
+  });
 
   // Fase 3: aquí se llamará a la API del backend (el escaneo corre en el servidor).
   // Por ahora solo valida en el dispositivo.
@@ -23,17 +29,18 @@ export default function App() {
     );
   };
 
+  // Mientras cargan las fuentes se mantiene la pantalla de inicio (evita el salto de tipografía).
+  if (!fontsLoaded) return null;
+
   return (
     <SafeAreaProvider>
       <UIProvider>
-        <SafeAreaView style={{ flex: 1 }}>
-          <Screen>
-            <Title>Munin</Title>
-            <Subtitle>¿Dónde están tus datos personales?</Subtitle>
-            <ScanForm onScan={onScan} state={state} />
-          </Screen>
+        <SafeAreaView style={{ flex: 1, backgroundColor: palette.niebla }}>
+          <ScrollView keyboardShouldPersistTaps="handled" contentInsetAdjustmentBehavior="automatic">
+            <HomeView scanForm={<ScanForm onScan={onScan} state={state} />} />
+          </ScrollView>
         </SafeAreaView>
-        <StatusBar style="auto" />
+        <StatusBar style="dark" />
       </UIProvider>
     </SafeAreaProvider>
   );
