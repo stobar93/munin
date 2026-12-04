@@ -30,6 +30,8 @@ Se usa **Tamagui v3** en `packages/ui`, compartida por Next.js y Expo. Por qué:
 - **Independiente de Tailwind.** La alternativa principal, gluestack-ui + NativeWind, hoy amarra a versiones distintas de Tailwind en web (v4) y nativo (NativeWind 4 usa Tailwind v3; NativeWind 5 sigue en RC).
 - **Compilador opcional.** Funciona en runtime sin configuración extra con Turbopack y Metro; el compilador de Tamagui se puede agregar después para optimizar.
 
+**Patrón:** no solo se comparten botones; los componentes grandes (como `ScanForm`) están en `packages/ui/src/features/` y son solo presentación, con el estado y los callbacks por props. Next los envuelve en sus páginas y llama a Server Actions; Expo los envuelve en sus pantallas y llama a la API.
+
 Más detalle en [docs/decisiones/001-ui-compartida.md](docs/decisiones/001-ui-compartida.md).
 
 ## Requisitos y comandos

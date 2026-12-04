@@ -48,3 +48,9 @@ export interface ScanResult {
   finishedAt: string;
   findings: Finding[];
 }
+
+/** Estado de un escaneo tal como lo muestra la UI (web y móvil). */
+export type ScanState =
+  | { status: "idle" }
+  | { status: "error"; message: string }
+  | { status: "done"; masked: string; result: ScanResult };

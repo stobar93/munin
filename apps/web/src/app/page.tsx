@@ -1,5 +1,5 @@
 import { Body, Screen, Subtitle, Title } from "@munin/ui";
-import { ScanForm } from "./_components/scan-form";
+import { WebScanForm } from "./_components/scan-form";
 
 // Server Component: se renderiza en el servidor; solo el formulario es interactivo.
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
         Busca por correo, teléfono o cédula. Te mostramos dónde aparecen y te ayudamos a pedir
         su eliminación según la Ley 1581 de 2012 (Habeas Data).
       </Body>
-      <ScanForm />
+      <WebScanForm />
     </Screen>
   );
 }

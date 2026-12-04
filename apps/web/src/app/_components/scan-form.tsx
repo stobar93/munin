@@ -1,49 +1,17 @@
 "use client";
 
-import { useActionState, useState } from "react";
-import type { IdentifierKind } from "@munin/core";
-import { Body, Card, Input, PrimaryButton, Row, Spinner } from "@munin/ui";
-import { scan, type ScanState } from "../actions";
+import { useState, useTransition } from "react";
+import type { IdentifierKind, ScanState } from "@munin/core";
+import { ScanForm } from "@munin/ui";
+import { scan } from "../actions";
 
-const KINDS: { kind: IdentifierKind; label: string; placeholder: string }[] = [
-  { kind: "email", label: "Correo", placeholder: "tu@correo.com" },
-  { kind: "phone", label: "Teléfono", placeholder: "310 123 4567" },
-  { kind: "cedula", label: "Cédula", placeholder: "1.020.304.050" },
-];
+/** Conecta el formulario compartido con la Server Action de Next. */
+export function WebScanForm() {
+  const [state, setState] = useState<ScanState>({ status: "idle" });
+  const [pending, startTransition] = useTransition();
 
-export function ScanForm() {
-  const [kind, setKind] = useState<IdentifierKind>("email");
-  const [state, action, pending] = useActionState<ScanState, FormData>(scan, { status: "idle" });
-  const current = KINDS.find((k) => k.kind === kind)!;
+  const onScan = (kind: IdentifierKind, value: string) =>
+    startTransition(async () => setState(await scan(kind, value)));
 
-  return (
-    <form action={action}>
-      <Card>
-        <Row>
-          {KINDS.map((k) => (
-            <PrimaryButton
-              key={k.kind}
-              size="sm"
-              opacity={k.kind === kind ? 1 : 0.5}
-              onPress={() => setKind(k.kind)}
-            >
-              {k.label}
-            </PrimaryButton>
-          ))}
-        </Row>
-        <input type="hidden" name="kind" value={kind} />
-        <Input name="value" placeholder={current.placeholder} />
-        <PrimaryButton type="submit" disabled={pending}>
-          {pending ? <Spinner /> : "Buscar mis datos"}
-        </PrimaryButton>
-        {state.status === "error" && <Body color="red">{state.message}</Body>}
-        {state.status === "done" && (
-          <Body>
-            Escaneo de {state.masked} listo: {state.result.findings.length} hallazgos. (Los
-            detectores llegan en la fase 1.)
-          </Body>
-        )}
-      </Card>
-    </form>
-  );
+  return <ScanForm onScan={onScan} state={state} pending={pending} />;
 }
