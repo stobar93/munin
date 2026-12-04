@@ -6,7 +6,8 @@
   "types": "./src/index.tsx",
   "exports": {
     ".": "./src/index.tsx",
-    "./config": "./src/tamagui.config.ts"
+    "./config": "./src/tamagui.config.ts",
+    "./assets/*": "./assets/*"
   },
   "sideEffects": [
     "*.css"
@@ -17,14 +18,23 @@
   "dependencies": {
     "@tamagui/config": "3.3.3",
     "tamagui": "3.3.3",
-    "@munin/core": "workspace:*"
+    "@munin/core": "workspace:*",
+    "@tamagui/animations-css": "3.3.3",
+    "@tamagui/animations-reanimated": "3.3.3",
+    "@tamagui/themes": "3.3.3"
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-native": "*"
+    "react-native": "*",
+    "react-native-reanimated": ">=4"
   },
   "devDependencies": {
     "typescript": "~6.0.3",
     "@types/react": "~19.3.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-reanimated": {
+      "optional": true
+    }
   }
 }
