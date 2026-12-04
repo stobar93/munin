@@ -12,4 +12,5 @@
 - `apps/mobile`: Expo; lee `apps/mobile/AGENTS.md`. Instala con `npx expo install` (o la versión de `expo/bundledNativeModules.json`).
 - Nunca registres identificadores completos: usa `maskIdentifier`.
 - Antes de terminar: `pnpm typecheck && pnpm test && pnpm build`.
+- Deuda técnica: el backlog está en `docs/TECH_DEBT.md`. Al terminar un trabajo, agrega lo que quede pendiente y marca como `Hecha` (con el PR) lo que cierres.
 - Patrón de UI: los componentes grandes (formularios, listas de resultados, pantallas) viven en `packages/ui/src/features/` y son **solo presentación**: reciben estado y callbacks por props. Las páginas de Next (vía Server Actions) y las pantallas de Expo los envuelven y hacen las llamadas a la API. Ejemplo: `ScanForm` + `apps/web/src/app/_components/scan-form.tsx` + `apps/mobile/App.tsx`.
