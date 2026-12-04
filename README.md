@@ -47,7 +47,10 @@ pnpm dev:mobile    # Expo (escanea el QR con Expo Go o usa un emulador)
 pnpm test          # pruebas de packages/core
 pnpm typecheck
 pnpm build
+pnpm check         # typecheck + test + build: córrelo antes de abrir o mergear un PR
 ```
+
+No hay CI en GitHub Actions: es un proyecto personal y todo (verificaciones y builds de Android/iOS) se corre localmente para no tener costos.
 
 ## Plan por fases
 

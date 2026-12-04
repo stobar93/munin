@@ -22,7 +22,6 @@ Backlog de pendientes conocidos. Sirve para ir cerrando cosas que se dejaron par
 | TD-002 | La app móvil valida el dato en el teléfono y devuelve 0 hallazgos sin llamar al backend (`apps/mobile/App.tsx`). Conectarla a la misma API que la web cuando exista (fase 3). | Móvil | Alta | Pendiente |
 | TD-003 | La app móvil no se ha probado en un teléfono físico, solo en emulador/Expo. Probar en Android e iOS reales (fuentes, teclado, movimiento, safe area). | Móvil | Media | Pendiente |
 | TD-004 | El repositorio es público y el producto manejará datos sensibles (decisión de Sebastian). Antes de guardar datos reales o llaves: revisar que nada sensible quede en el historial, activar secret scanning y reconsiderar si debe pasar a privado. | Repo | Alta | Pendiente |
-| TD-005 | No hay CI: `pnpm typecheck && pnpm test && pnpm build` solo se corre a mano. Agregar un workflow de GitHub Actions para cada PR. | Repo | Media | Pendiente |
 | TD-006 | Las pruebas solo cubren `packages/core` (identificadores). No hay pruebas de la Server Action `scan` (`apps/web/src/app/actions.ts`) ni de los componentes de `packages/ui`. | Todas | Media | Pendiente |
 | TD-007 | Solo `apps/web` tiene script `lint`; `apps/mobile`, `packages/ui` y `packages/core` no tienen linter, así que `pnpm lint` no los revisa. | Repo | Baja | Pendiente |
 | TD-008 | `apps/mobile/AGENTS.md` (plantilla de Expo) pide usar Expo Router con rutas en `src/app/`, pero la app es una sola pantalla en `App.tsx`. Decidir: adoptar Expo Router cuando haya más pantallas o ajustar la guía. | Móvil | Baja | Pendiente |
@@ -33,4 +32,4 @@ Backlog de pendientes conocidos. Sirve para ir cerrando cosas que se dejaron par
 
 | Id | Descripción | Plataforma | PR |
 | --- | --- | --- | --- |
-| | | | |
+| TD-005 | Descartada: no se usará CI en GitHub Actions para evitar costos (proyecto personal, decisión de Sebastian). Las verificaciones corren localmente con `pnpm check` (`typecheck`, `test` y `build`) antes de abrir o mergear un PR. | Repo | #5 |
