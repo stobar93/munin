@@ -27,6 +27,7 @@ Backlog de pendientes conocidos. Sirve para ir cerrando cosas que se dejaron par
 | TD-008 | `apps/mobile/AGENTS.md` (plantilla de Expo) pide usar Expo Router con rutas en `src/app/`, pero la app es una sola pantalla en `App.tsx`. Decidir: adoptar Expo Router cuando haya más pantallas o ajustar la guía. | Móvil | Baja | Pendiente |
 | TD-009 | Hay archivos `__pycache__/*.pyc` versionados en `.claude/skills/ui-ux-pro-max/scripts/` y `.gitignore` no excluye `__pycache__/`. Quitarlos del repo e ignorarlos. | Repo | Baja | Pendiente |
 | TD-010 | La Server Action `scan` no tiene límite de solicitudes. Cuando llame a detectores reales (fase 1) necesita rate limiting para no agotar cuotas de APIs gratuitas ni permitir abuso. | Web | Media | Pendiente |
+| TD-011 | Verificar en local lo que la nube no pudo probar (el proxy bloqueó los hosts): campos de SECOP II en `datos.gov.co` (¿trae el documento del proveedor persona natural?), respuesta real de XposedOrNot, cuota de la API pública de LeakCheck y si Google "Resultados sobre ti" funciona en Colombia. Ver `docs/research/fuentes-colombia.md`. | Core | Media | Pendiente |
 
 ## Cerradas
 
